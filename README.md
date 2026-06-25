@@ -1,6 +1,6 @@
 # Student Enrollment REST API
 
-REST API sederhana untuk pendaftaran siswa di kelas dan pembayaran, dibangun dengan **Go + Gin + GORM + SQLite**.
+REST API sederhana untuk pendaftaran siswa di kelas dan pembayaran, dibangun dengan **Go + Gin + GORM + Postgresql.
 
 ## Fitur Utama
 
@@ -19,7 +19,7 @@ REST API sederhana untuk pendaftaran siswa di kelas dan pembayaran, dibangun den
 - **Go 1.21+**
 - **[Gin](https://github.com/gin-gonic/gin)** — HTTP framework
 - **[GORM](https://gorm.io/)** — ORM
-- **[SQLite](https://github.com/gorm-io/sqlite)** — Database (zero-setup, bisa ganti PostgreSQL)
+- **[postgres](https://github.com/gorm-io/postgres)** — Database
 - **[google/uuid](https://github.com/google/uuid)** — Payment reference generator
 
 ---
@@ -281,9 +281,9 @@ Goroutine B (paid) --+                             +-> (blocked) --> SELECT FOR 
 - Mencegah race di multi-instance/replica deployment
 - Goroutine kedua yang unlock akan melihat `status != "unpaid"` dan langsung kembali tanpa update
 
-### SQLite WAL Mode
+### postgres WAL Mode
 
-SQLite diaktifkan dengan WAL (Write-Ahead Logging) mode:
+postgres diaktifkan dengan WAL (Write-Ahead Logging) mode:
 
 ```sql
 PRAGMA journal_mode=WAL;
@@ -330,5 +330,5 @@ technical-assessment/
 | Variabel | Default | Keterangan |
 |---|---|---|
 | `PORT` | `8080` | Port server |
-| `DB_PATH` | `./data/enrollment.db` | Path file SQLite |
+| `DB_PATH` | `./data/enrollment.db` | Path file postgres |
 | `APP_ENV` | `development` | Mode (development/production) |
